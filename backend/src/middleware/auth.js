@@ -4,12 +4,18 @@ import { unauthorized, forbidden } from '../utils/AppError.js';
 
 export async function authenticate(req, res, next) {
   try {
+    let token = null;
     const authHeader = req.headers.authorization;
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    if (authHeader && authHeader.startsWith('Bearer ')) {
+      token = authHeader.split(' ')[1];
+    } else if (req.query?.token) {
+      token = req.query.token;
+    }
+
+    if (!token) {
       return next(unauthorized('No authorization token provided'));
     }
 
-    const token = authHeader.split(' ')[1];
     let decoded;
     try {
       decoded = verifyAccessToken(token);

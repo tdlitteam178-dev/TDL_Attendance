@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { api } from '../services/api.js';
 
 export function Avatar({ name = '', employeeId, photoDriveId, size = 'md', className = '' }) {
-  const [imgError, setImgError] = useState(false);
+  const [blobUrl, setBlobUrl] = useState(null);
+  const [loadFailed, setLoadFailed] = useState(false);
 
   const getInitials = (n) => {
     if (!n) return 'TD';
@@ -18,21 +20,46 @@ export function Avatar({ name = '', employeeId, photoDriveId, size = 'md', class
     '2xl': 'w-32 h-32 text-3xl font-bold',
   };
 
-  const hasPhoto = Boolean(photoDriveId || employeeId);
-  const photoUrl = employeeId
-    ? `/api/employees/${employeeId}/photo?t=${photoDriveId || '1'}`
-    : null;
+  useEffect(() => {
+    let active = true;
+    let objUrl = null;
+
+    if (!employeeId || !photoDriveId) {
+      setBlobUrl(null);
+      setLoadFailed(false);
+      return;
+    }
+
+    setLoadFailed(false);
+    api.get(`/employees/${employeeId}/photo`, { responseType: 'blob' })
+      .then((blob) => {
+        if (!active) return;
+        objUrl = URL.createObjectURL(blob);
+        setBlobUrl(objUrl);
+      })
+      .catch(() => {
+        if (!active) return;
+        setLoadFailed(true);
+      });
+
+    return () => {
+      active = false;
+      if (objUrl) {
+        URL.revokeObjectURL(objUrl);
+      }
+    };
+  }, [employeeId, photoDriveId]);
 
   return (
     <div
       className={`relative inline-flex items-center justify-center rounded-full overflow-hidden shrink-0 border border-slate-200 shadow-xs select-none ${sizeClasses[size] || sizeClasses.md} ${className}`}
     >
-      {hasPhoto && !imgError && photoUrl ? (
+      {blobUrl && !loadFailed ? (
         <img
-          src={photoUrl}
+          src={blobUrl}
           alt={name}
           className="w-full h-full object-cover"
-          onError={() => setImgError(true)}
+          onError={() => setLoadFailed(true)}
         />
       ) : (
         <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-slate-800 to-[#0B1B36] text-white">

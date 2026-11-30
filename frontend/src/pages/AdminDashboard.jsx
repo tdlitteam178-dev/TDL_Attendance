@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { api } from '../services/api.js';
 import { formatISTDate, formatISTTime, getStatusBadge } from '../utils/dates.js';
+import { SecureImage } from '../components/SecureImage.jsx';
 import {
   Users,
   UserCheck,
@@ -312,8 +313,8 @@ export function AdminDashboard() {
 
             <div className="p-5 flex flex-col items-center">
               <div className="w-full aspect-4/3 bg-slate-950 rounded-xl overflow-hidden border border-slate-800 flex items-center justify-center shadow-inner">
-                <img
-                  src={`/api/attendance/${viewPhoto.id}/photo/${viewPhoto.type}?t=${Date.now()}`}
+                <SecureImage
+                  src={`/attendance/${viewPhoto.id}/photo/${viewPhoto.type}`}
                   alt="Webcam attendance capture"
                   className="w-full h-full object-cover"
                 />
