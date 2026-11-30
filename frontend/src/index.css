@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-primary-900: #0B1B36;
+  --color-primary-800: #12284C;
+  --color-primary-700: #1E3A8A;
+  --color-primary-600: #2563EB;
+  --color-gold-500: #D4A93A;
+  --color-gold-600: #B88E28;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+.font-mono-nums {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
