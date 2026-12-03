@@ -37,12 +37,6 @@ export function Login() {
     }
   };
 
-  const handleDemoFill = (id, pass) => {
-    setIdentifier(id);
-    setPassword(pass);
-    setError('');
-  };
-
   return (
     <div className="min-h-screen flex flex-col justify-center py-12 sm:px-6 lg:px-8 bg-gradient-to-br from-slate-100 via-slate-50 to-blue-50/40">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
@@ -144,31 +138,6 @@ export function Login() {
               </button>
             </div>
           </form>
-
-          {/* Quick Demo Credentials */}
-          <div className="mt-8 pt-6 border-t border-slate-100">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-2 text-center">
-              Quick Test Accounts
-            </span>
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => handleDemoFill('admin', 'TDLadmin@2026')}
-                className="text-xs text-left p-2 rounded-lg bg-slate-50 hover:bg-blue-50/60 border border-slate-200/80 transition-colors"
-              >
-                <span className="font-bold text-[#0B1B36] block">Admin Portal</span>
-                <span className="text-[11px] text-slate-500 block truncate">admin / TDLadmin@2026</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => handleDemoFill('TDL001', 'TDLarun@123')}
-                className="text-xs text-left p-2 rounded-lg bg-slate-50 hover:bg-emerald-50/60 border border-slate-200/80 transition-colors"
-              >
-                <span className="font-bold text-emerald-800 block">Employee (Arun)</span>
-                <span className="text-[11px] text-slate-500 block truncate">TDL001 / TDLarun@123</span>
-              </button>
-            </div>
-          </div>
         </div>
 
         {/* Security badge footer */}
