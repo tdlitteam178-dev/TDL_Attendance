@@ -29,10 +29,12 @@ const parsed = schema.safeParse(process.env);
 if (!parsed.success) {
   const problems = parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ');
   console.error(`Invalid environment configuration: ${problems}`);
+  if (process.env.VERCEL) throw new Error(`Invalid environment configuration: ${problems}`);
   process.exit(1);
 }
 
 export const env = {
   ...parsed.data,
   isProd: parsed.data.NODE_ENV === 'production',
+  corsOrigins: parsed.data.FRONTEND_URL.split(',').map((s) => s.trim()).filter(Boolean),
 };

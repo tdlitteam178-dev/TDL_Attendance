@@ -100,63 +100,40 @@ export function AttendanceReports() {
     }
   };
 
-  // Download Excel
-  const handleExportExcel = async () => {
+  const buildReportParams = () => {
+    const params = {};
+    if (selectedEmployee) params.employee_id = selectedEmployee;
+    if (selectedStatus) params.status = selectedStatus;
+    if (filterType === 'daily' && selectedDate) params.date = selectedDate;
+    if (startDate) params.startDate = startDate;
+    if (endDate) params.endDate = endDate;
+    return params;
+  };
+
+  const downloadReport = async (endpoint, ext) => {
     setDownloading(true);
     try {
-      const params = new URLSearchParams();
-      if (selectedEmployee) params.append('employee_id', selectedEmployee);
-      if (selectedStatus) params.append('status', selectedStatus);
-      if (filterType === 'daily' && selectedDate) params.append('date', selectedDate);
-      if (startDate) params.append('startDate', startDate);
-      if (endDate) params.append('endDate', endDate);
-
-      const response = await fetch(`/api/reports/export/excel?${params.toString()}`, {
-        headers: { Authorization: `Bearer ${localStorage.getItem('tdl_token')}` },
+      const blob = await api.get(endpoint, {
+        params: buildReportParams(),
+        responseType: 'blob',
       });
-      const blob = await response.blob();
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `TDL_Attendance_Report_${selectedEmployee || 'All'}_${Date.now()}.xlsx`;
+      a.download = `TDL_Attendance_Report_${selectedEmployee || 'All'}_${Date.now()}.${ext}`;
       document.body.appendChild(a);
       a.click();
       a.remove();
+      window.URL.revokeObjectURL(url);
     } catch (err) {
-      alert('Failed to download Excel report: ' + err.message);
+      alert(`Failed to download ${ext.toUpperCase()} report: ${err.message}`);
     } finally {
       setDownloading(false);
     }
   };
 
-  // Download PDF
-  const handleExportPDF = async () => {
-    setDownloading(true);
-    try {
-      const params = new URLSearchParams();
-      if (selectedEmployee) params.append('employee_id', selectedEmployee);
-      if (selectedStatus) params.append('status', selectedStatus);
-      if (filterType === 'daily' && selectedDate) params.append('date', selectedDate);
-      if (startDate) params.append('startDate', startDate);
-      if (endDate) params.append('endDate', endDate);
-
-      const response = await fetch(`/api/reports/export/pdf?${params.toString()}`, {
-        headers: { Authorization: `Bearer ${localStorage.getItem('tdl_token')}` },
-      });
-      const blob = await response.blob();
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `TDL_Attendance_Report_${selectedEmployee || 'All'}_${Date.now()}.pdf`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    } catch (err) {
-      alert('Failed to download PDF report: ' + err.message);
-    } finally {
-      setDownloading(false);
-    }
-  };
+  const handleExportExcel = () => downloadReport('/reports/export/excel', 'xlsx');
+  const handleExportPDF = () => downloadReport('/reports/export/pdf', 'pdf');
 
   const handleCorrectSubmit = async (e) => {
     e.preventDefault();

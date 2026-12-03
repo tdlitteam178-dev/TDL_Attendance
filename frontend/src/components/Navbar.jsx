@@ -11,7 +11,6 @@ import {
   FileBarChart,
   User,
   Shield,
-  Building2,
 } from 'lucide-react';
 
 export function Navbar() {
@@ -20,8 +19,11 @@ export function Navbar() {
   const location = useLocation();
   const [timeStr, setTimeStr] = useState('');
 
-  // Live IST Clock
+  const isAdmin = user?.role === 'admin';
+
+  // Live IST Clock (shown in header for Admin view)
   useEffect(() => {
+    if (!isAdmin) return;
     const updateTime = () => {
       const now = new Date();
       const formatted = new Intl.DateTimeFormat('en-IN', {
@@ -36,14 +38,12 @@ export function Navbar() {
     updateTime();
     const interval = setInterval(updateTime, 1000);
     return () => clearInterval(interval);
-  }, []);
+  }, [isAdmin]);
 
   const handleLogout = () => {
     logout();
     navigate('/login');
   };
-
-  const isAdmin = user?.role === 'admin';
 
   return (
     <header className="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-xs">
@@ -52,9 +52,11 @@ export function Navbar() {
           {/* Logo & Branding */}
           <div className="flex items-center gap-3">
             <Link to={isAdmin ? '/admin' : '/dashboard'} className="flex items-center gap-3 group">
-              <div className="w-10 h-10 rounded-xl bg-[#0B1B36] flex items-center justify-center text-white font-bold shadow-md shadow-slate-900/10 group-hover:scale-105 transition-transform">
-                <Building2 className="w-5 h-5 text-amber-400" />
-              </div>
+              <img
+                src="/tdl-logo.png"
+                alt="TDL Group"
+                className="w-10 h-10 object-contain group-hover:scale-105 transition-transform"
+              />
               <div>
                 <span className="font-extrabold text-lg tracking-tight text-[#0B1B36] block leading-none">
                   TDL GROUP
@@ -143,16 +145,17 @@ export function Navbar() {
             )}
           </nav>
 
-          {/* Right Section: Live Clock & User Info */}
+          {/* Right Section: Live Clock (Admin) & User Info */}
           <div className="flex items-center gap-4">
-            {/* Live IST Clock */}
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200/80 text-slate-700 font-mono text-xs font-semibold">
-              <Clock className="w-3.5 h-3.5 text-blue-600 animate-pulse" />
-              <span>{timeStr || 'Loading...'} IST</span>
-            </div>
+            {isAdmin && (
+              <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200/80 text-slate-700 font-mono text-xs font-semibold">
+                <Clock className="w-3.5 h-3.5 text-blue-600 animate-pulse" />
+                <span>{timeStr || 'Loading...'} IST</span>
+              </div>
+            )}
 
             {/* User Profile Pill */}
-            <div className="flex items-center gap-3 pl-2 border-l border-slate-200">
+            <div className={`flex items-center gap-3 ${isAdmin ? 'pl-2 border-l border-slate-200' : ''}`}>
               <Avatar
                 name={user?.name}
                 employeeId={user?.employee_id}

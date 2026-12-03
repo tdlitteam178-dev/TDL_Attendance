@@ -7,8 +7,10 @@ const { Pool } = pg;
 
 let sslConfig = false;
 if (env.DATABASE_SSL === 'true') {
-  if (env.DATABASE_SSL_CA && fs.existsSync(env.DATABASE_SSL_CA)) {
-    sslConfig = { ca: fs.readFileSync(env.DATABASE_SSL_CA) };
+  if (env.DATABASE_SSL_CA?.includes('-----BEGIN')) {
+    sslConfig = { ca: env.DATABASE_SSL_CA.replace(/\\n/g, '\n'), rejectUnauthorized: true };
+  } else if (env.DATABASE_SSL_CA && fs.existsSync(env.DATABASE_SSL_CA)) {
+    sslConfig = { ca: fs.readFileSync(env.DATABASE_SSL_CA, 'utf8'), rejectUnauthorized: true };
   } else {
     sslConfig = { rejectUnauthorized: false };
   }

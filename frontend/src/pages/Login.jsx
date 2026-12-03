@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useAuth } from '../hooks/useAuth.js';
-import { Building2, Lock, User, Eye, EyeOff, AlertCircle, ArrowRight, HelpCircle, ShieldCheck } from 'lucide-react';
+import { Lock, User, Eye, EyeOff, AlertCircle, ArrowRight, HelpCircle, ShieldCheck } from 'lucide-react';
 
 export function Login() {
   const { login } = useAuth();
@@ -48,9 +48,11 @@ export function Login() {
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         {/* Branding Emblem */}
         <div className="flex justify-center">
-          <div className="w-16 h-16 rounded-2xl bg-[#0B1B36] flex items-center justify-center text-white shadow-xl shadow-slate-900/15 border border-slate-700/30">
-            <Building2 className="w-9 h-9 text-amber-400" />
-          </div>
+          <img
+            src="/tdl-logo.png"
+            alt="TDL Group"
+            className="w-20 h-20 object-contain drop-shadow-sm"
+          />
         </div>
 
         <h2 className="mt-5 text-center text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0B1B36]">
