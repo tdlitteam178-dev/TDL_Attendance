@@ -170,9 +170,6 @@ export function EmployeeDashboard() {
                 <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#0B1B36] text-amber-300">
                   {user?.employee_id}
                 </span>
-                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
-                  Movie Makers
-                </span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B36] mt-1">
                 {user?.name}
