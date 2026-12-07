@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { api } from '../services/api.js';
-import { formatISTDate, formatISTTime, getStatusBadge } from '../utils/dates.js';
+import { formatISTDate, formatISTTime, getStatusBadge, calculateWorkingHours } from '../utils/dates.js';
 import {
   Calendar,
   CheckCircle2,
@@ -210,7 +210,7 @@ export function AttendanceHistory() {
                           : '-'}
                       </td>
                       <td className="py-4 px-6 text-slate-600 font-mono-nums whitespace-nowrap">
-                        {rec.working_hours ? `${rec.working_hours} hrs` : '-'}
+                        {calculateWorkingHours(rec)}
                       </td>
                       <td className="py-4 px-6 whitespace-nowrap">
                         <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold border ${badge.color}`}>

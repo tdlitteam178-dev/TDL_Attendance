@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { api } from '../services/api.js';
-import { formatISTDate, formatISTTime, getStatusBadge } from '../utils/dates.js';
+import { formatISTDate, formatISTTime, getStatusBadge, calculateWorkingHours } from '../utils/dates.js';
 import { SecureImage } from '../components/SecureImage.jsx';
 import {
   Users,
@@ -29,9 +29,10 @@ export function AdminDashboard() {
   const loadDashboard = async () => {
     setLoading(true);
     try {
+      const istToday = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
       const [statsRes, attRes] = await Promise.all([
         api.get('/attendance/stats/today'),
-        api.get('/attendance/all', { params: { date: new Date().toISOString().slice(0, 10) } }),
+        api.get('/attendance/all', { params: { date: istToday } }),
       ]);
       setStats(statsRes.stats);
       setTodayAttendance(attRes.records || []);
@@ -205,6 +206,7 @@ export function AdminDashboard() {
                   <th className="py-3.5 px-6">Employee Name</th>
                   <th className="py-3.5 px-6">Check-In Time</th>
                   <th className="py-3.5 px-6">Check-Out Time</th>
+                  <th className="py-3.5 px-6">Working Hours</th>
                   <th className="py-3.5 px-6">Status</th>
                   <th className="py-3.5 px-6">Webcam Verification</th>
                 </tr>
@@ -233,6 +235,9 @@ export function AdminDashboard() {
                           : rec.check_out
                           ? formatISTTime(rec.check_out)
                           : '-'}
+                      </td>
+                      <td className="py-4 px-6 text-slate-600 font-mono-nums whitespace-nowrap">
+                        {calculateWorkingHours(rec)}
                       </td>
                       <td className="py-4 px-6 whitespace-nowrap">
                         <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold border ${badge.color}`}>

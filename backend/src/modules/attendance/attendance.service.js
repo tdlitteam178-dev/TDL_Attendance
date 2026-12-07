@@ -312,6 +312,23 @@ export async function correctAttendance(id, { status, check_in, check_out, remar
   }
 
   const prev = existing.rows[0];
+  const effectiveIn = check_in ?? prev.check_in;
+  const effectiveOut = check_out ?? prev.check_out;
+
+  let workingHours = prev.working_hours;
+  if (effectiveIn && effectiveOut) {
+    const toSeconds = (t) => {
+      const m = String(t).trim().match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
+      if (!m) return null;
+      return parseInt(m[1], 10) * 3600 + parseInt(m[2], 10) * 60 + parseInt(m[3] || '0', 10);
+    };
+    const inSec = toSeconds(effectiveIn);
+    const outSec = toSeconds(effectiveOut);
+    if (inSec !== null && outSec !== null) {
+      workingHours = Math.max(0, Math.round(((outSec - inSec) / 3600) * 100) / 100);
+    }
+  }
+
   const client = await getClient();
 
   try {
@@ -322,14 +339,15 @@ export async function correctAttendance(id, { status, check_in, check_out, remar
           check_in = COALESCE($2, check_in),
           check_out = COALESCE($3, check_out),
           remarks = COALESCE($4, remarks),
+          working_hours = $5,
           is_corrected = true,
-          correction_reason = $5,
-          corrected_by = $6,
+          correction_reason = $6,
+          corrected_by = $7,
           corrected_at = now(),
           updated_at = now()
-      WHERE id = $7
+      WHERE id = $8
       RETURNING *
-    `, [status, check_in, check_out, remarks, reason || 'Administrative correction', String(adminUser.id), id]);
+    `, [status, check_in, check_out, remarks, workingHours, reason || 'Administrative correction', String(adminUser.id), id]);
 
     await logAudit({
       admin_id: String(adminUser.id),

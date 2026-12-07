@@ -33,6 +33,50 @@ export function formatISTTime(timestampOrTime) {
   }).format(d);
 }
 
+function parseTimeToSeconds(timeStr) {
+  if (typeof timeStr !== 'string') return null;
+  const match = timeStr.trim().match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
+  if (!match) return null;
+  const h = parseInt(match[1], 10);
+  const m = parseInt(match[2], 10);
+  const s = parseInt(match[3] || '0', 10);
+  if (h > 23 || m > 59 || s > 59) return null;
+  return h * 3600 + m * 60 + s;
+}
+
+export function calculateWorkingHours(rec) {
+  if (!rec) return '-';
+
+  if (rec.is_corrected && rec.check_in && rec.check_out) {
+    const inSec = parseTimeToSeconds(rec.check_in);
+    const outSec = parseTimeToSeconds(rec.check_out);
+    if (inSec !== null && outSec !== null) {
+      return `${Math.max(0, (outSec - inSec) / 3600).toFixed(2)} hrs`;
+    }
+  }
+
+  if (rec.check_in_timestamp && rec.check_out_timestamp) {
+    const diffMs = new Date(rec.check_out_timestamp).getTime() - new Date(rec.check_in_timestamp).getTime();
+    if (!Number.isNaN(diffMs)) {
+      return `${Math.max(0, diffMs / (1000 * 60 * 60)).toFixed(2)} hrs`;
+    }
+  }
+
+  if (rec.check_in && rec.check_out) {
+    const inSec = parseTimeToSeconds(rec.check_in);
+    const outSec = parseTimeToSeconds(rec.check_out);
+    if (inSec !== null && outSec !== null) {
+      return `${Math.max(0, (outSec - inSec) / 3600).toFixed(2)} hrs`;
+    }
+  }
+
+  if (rec.working_hours !== null && rec.working_hours !== undefined && rec.working_hours !== '') {
+    return `${Number(rec.working_hours).toFixed(2)} hrs`;
+  }
+
+  return '-';
+}
+
 export function getStatusBadge(status) {
   const st = (status || '').toLowerCase();
   switch (st) {
