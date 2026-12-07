@@ -114,7 +114,7 @@ export async function updateEmployee(employeeId, data, adminUser) {
 
     await logAudit({
       admin_id: String(adminUser.id),
-      employee_id,
+      employee_id: employeeId,
       action: 'employee.update',
       previous_value: current,
       updated_value: rows[0],
@@ -149,9 +149,9 @@ export async function setPassword(employeeId, newPassword, adminUser) {
 
     await logAudit({
       admin_id: String(adminUser.id),
-      employee_id,
+      employee_id: employeeId,
       action: 'employee.password_reset',
-      updated_value: { employee_id },
+      updated_value: { employee_id: employeeId },
     });
 
     await client.query('COMMIT');
