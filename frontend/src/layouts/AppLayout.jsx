@@ -35,7 +35,7 @@ export function AppLayout({ requireAdmin = false }) {
       </main>
       <footer className="bg-white border-t border-slate-200 py-6 mt-12 text-center text-xs text-slate-500 font-medium">
         <div className="max-w-7xl mx-auto px-4">
-          TDL Group of Companies © {new Date().getFullYear()} • Employee Attendance System (Branch 2)
+          TDL Group of Companies © {new Date().getFullYear()} • Employee Attendance System (Movie Makers)
         </div>
       </footer>
     </div>

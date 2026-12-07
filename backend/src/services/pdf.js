@@ -15,7 +15,7 @@ export function generateAttendancePDF({ title, dateRange, generatedBy, records, 
       doc.moveDown(1);
 
       doc.font('Helvetica-Bold').fontSize(16).fillColor('#0B1B36').text('TDL GROUP OF COMPANIES', 40, 55);
-      doc.fontSize(11).fillColor('#64748B').text('Branch 2 - Employee Attendance Management System', 40, 75);
+      doc.fontSize(11).fillColor('#64748B').text('Movie Makers - Employee Attendance Management System', 40, 75);
 
       doc.fontSize(14).fillColor('#1E293B').text(title || 'Attendance Report', 40, 100);
 

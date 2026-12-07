@@ -53,7 +53,7 @@ app.use(express.urlencoded({ extended: true, limit: '15mb' }));
 app.get('/api/health', (req, res) => {
   res.json({
     status: 'ok',
-    system: 'TDL Group - Branch 2 Employee Attendance System',
+    system: 'TDL Group - Movie Makers Employee Attendance System',
     date: todayIST(),
     time: nowTimeIST(),
   });

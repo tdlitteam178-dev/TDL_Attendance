@@ -2,7 +2,7 @@ import bcrypt from 'bcryptjs';
 import { pool } from './pool.js';
 
 async function seed() {
-  console.log('Seeding initial admin and test employees for Branch 2...');
+  console.log('Seeding initial admin and test employees for Movie Makers...');
   const client = await pool.connect();
 
   try {
@@ -18,7 +18,7 @@ async function seed() {
     `, ['admin', adminPassHash]);
     console.log('Default Admin configured: username="admin", password="TDLadmin@2026"');
 
-    // Sample branch 2 employees (5 employees)
+    // Sample Movie Makers employees (5 employees)
     const employeesData = [
       { id: 'TDL001', name: 'Arun Kumar', email: 'arun.kumar@tdlgroup.com', pass: 'TDLarun@123', status: 'active' },
       { id: 'TDL002', name: 'Divya Sharma', email: 'divya.sharma@tdlgroup.com', pass: 'TDLdivya@123', status: 'active' },
@@ -34,7 +34,7 @@ async function seed() {
           employee_id, full_name, name, email, password_hash, role,
           employment_status, account_status, branch, company, employment_type, fixed_salary
         )
-        VALUES ($1, $2, $2, $3, $4, 'employee', $5, $5, 'Branch 2', 'TDL Group of Companies', 'full_time', 0)
+        VALUES ($1, $2, $2, $3, $4, 'employee', $5, $5, 'Movie Makers', 'TDL Group of Companies', 'full_time', 0)
         ON CONFLICT (employee_id) DO UPDATE
         SET full_name = EXCLUDED.full_name,
             name = EXCLUDED.name,
@@ -58,7 +58,7 @@ async function seed() {
     }
 
     await client.query('COMMIT');
-    console.log('Seeded Branch 2 initial employees successfully!');
+    console.log('Seeded Movie Makers initial employees successfully!');
   } catch (err) {
     await client.query('ROLLBACK');
     console.error('Seed failed:', err);

@@ -1,4 +1,4 @@
--- TDL Group - Branch 2 Employee Attendance Management System Migration
+-- TDL Group - Movie Makers Employee Attendance Management System Migration
 
 -- 1. ADMINS TABLE
 CREATE TABLE IF NOT EXISTS admins (
@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS employees (
   photo_drive_file_id TEXT,
   account_status TEXT NOT NULL DEFAULT 'active',
   employment_status TEXT NOT NULL DEFAULT 'active',
-  branch TEXT DEFAULT 'Branch 2',
+  branch TEXT DEFAULT 'Movie Makers',
   company TEXT DEFAULT 'TDL Group of Companies',
   employment_type TEXT NOT NULL DEFAULT 'full_time',
   fixed_salary NUMERIC NOT NULL DEFAULT 0,
@@ -37,7 +37,7 @@ ALTER TABLE employees ADD COLUMN IF NOT EXISTS role TEXT DEFAULT 'employee';
 ALTER TABLE employees ADD COLUMN IF NOT EXISTS photo_drive_file_id TEXT;
 ALTER TABLE employees ADD COLUMN IF NOT EXISTS account_status TEXT DEFAULT 'active';
 ALTER TABLE employees ADD COLUMN IF NOT EXISTS employment_status TEXT DEFAULT 'active';
-ALTER TABLE employees ADD COLUMN IF NOT EXISTS branch TEXT DEFAULT 'Branch 2';
+ALTER TABLE employees ADD COLUMN IF NOT EXISTS branch TEXT DEFAULT 'Movie Makers';
 ALTER TABLE employees ADD COLUMN IF NOT EXISTS company TEXT DEFAULT 'TDL Group of Companies';
 ALTER TABLE employees ADD COLUMN IF NOT EXISTS employment_type TEXT DEFAULT 'full_time';
 ALTER TABLE employees ADD COLUMN IF NOT EXISTS fixed_salary NUMERIC DEFAULT 0;
@@ -56,7 +56,7 @@ CREATE TABLE IF NOT EXISTS users (
 ALTER TABLE employees DROP CONSTRAINT IF EXISTS employees_employee_id_check;
 ALTER TABLE employees ADD CONSTRAINT employees_employee_id_check CHECK (employee_id ~ '^[A-Za-z0-9_-]{3,20}$');
 
--- Allow alphanumeric branch names (e.g. "Branch 2")
+-- Allow alphanumeric branch names (e.g. "Movie Makers")
 ALTER TABLE employees DROP CONSTRAINT IF EXISTS employees_branch_check;
 ALTER TABLE employees ADD CONSTRAINT employees_branch_check CHECK (branch IS NULL OR branch ~ '^[A-Za-z0-9][A-Za-z0-9 .-]{0,59}$');
 

@@ -62,7 +62,7 @@ export function Navbar() {
                   TDL GROUP
                 </span>
                 <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block mt-0.5">
-                  Attendance System • Branch 2
+                  Attendance System • Movie Makers
                 </span>
               </div>
             </Link>

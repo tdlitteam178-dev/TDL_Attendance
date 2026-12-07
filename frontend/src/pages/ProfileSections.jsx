@@ -102,7 +102,7 @@ export function ProfileSections({ employee, onPhotoUpdated }) {
               {employee.employee_id}
             </span>
             <span className="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">
-              Branch 2
+              Movie Makers
             </span>
           </div>
 
@@ -167,7 +167,7 @@ export function ProfileSections({ employee, onPhotoUpdated }) {
             Branch Location
           </span>
           <span className="text-sm font-bold text-slate-800">
-            {employee.branch || 'Branch 2 - Desktop Terminal'}
+            {employee.branch || 'Movie Makers - Desktop Terminal'}
           </span>
         </div>
 

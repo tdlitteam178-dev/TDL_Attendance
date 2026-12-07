@@ -54,7 +54,7 @@ export async function createEmployee(data, adminUser) {
         employee_id, full_name, name, email, password_hash, role,
         account_status, employment_status, branch, company, employment_type, fixed_salary
       )
-      VALUES ($1, $2, $2, $3, $4, $5, $6, $6, 'Branch 2', 'TDL Group of Companies', 'full_time', 0)
+      VALUES ($1, $2, $2, $3, $4, $5, $6, $6, 'Movie Makers', 'TDL Group of Companies', 'full_time', 0)
       RETURNING employee_id, name, email, role, account_status, created_at
     `, [employee_id, name, email, passwordHash, role, account_status]);
 

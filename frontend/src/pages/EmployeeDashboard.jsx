@@ -171,7 +171,7 @@ export function EmployeeDashboard() {
                   {user?.employee_id}
                 </span>
                 <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
-                  Branch 2
+                  Movie Makers
                 </span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B36] mt-1">
