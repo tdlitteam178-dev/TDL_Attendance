@@ -180,5 +180,6 @@ cd backend
 node test_integration.mjs
 ```
 All 17 end-to-end integration tests will run against the live API, testing authentication, webcam photo processing, Drive uploads, duplicate prevention, Excel export, PDF generation, and audit logging.
-#   T D L _ A t t e n d a n c e  
+#   T D L _ A t t e n d a n c e 
+ 
  
