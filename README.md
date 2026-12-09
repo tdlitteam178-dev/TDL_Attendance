@@ -1,4 +1,4 @@
-# TDL Group – Employee Attendance Management System (Movie Makers)
+# TDL Group – Employee Attendance Management System
 
 A production-ready Employee Attendance Management System built for **TDL Group of Companies' Second Branch** (approx. 5–10 employees). Operating from a dedicated desktop PC with an attached USB webcam, employees sign in with individual credentials, verify their identity via live webcam capture, and log their attendance with server-synchronized IST timestamps. Administrators have complete real-time monitoring, attendance photograph inspection (streamed securely from Google Drive), employee account management, and one-click Excel (.xlsx) and PDF report exports.
 
@@ -64,7 +64,7 @@ The system uses PostgreSQL with foreign keys, indexes, and unique constraints.
 - `role` (TEXT NOT NULL DEFAULT `'employee'`) – `'admin'` or `'employee'`
 - `photo_drive_file_id` (TEXT) – Google Drive File ID for profile picture
 - `account_status` (TEXT NOT NULL DEFAULT `'active'`) – `'active'` or `'inactive'`
-- `branch` (TEXT DEFAULT `'Movie Makers'`)
+- `branch` (TEXT DEFAULT `'TDL Group'`)
 - `company` (TEXT DEFAULT `'TDL Group of Companies'`)
 - `created_at`, `updated_at` (TIMESTAMPTZ)
 

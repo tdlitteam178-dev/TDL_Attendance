@@ -57,7 +57,7 @@ export function AdminDashboard() {
               Admin Portal
             </span>
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
-              Movie Makers Overview
+              Attendance Overview
             </span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B36] tracking-tight">

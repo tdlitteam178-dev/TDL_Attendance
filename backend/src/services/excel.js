@@ -9,7 +9,7 @@ export async function generateAttendanceExcel({ title, dateRange, generatedBy, r
   const ws = wb.addWorksheet('Attendance Report');
 
   // Title & Metadata
-  const titleRow = ws.addRow(['TDL GROUP OF COMPANIES - MOVIE MAKERS']);
+  const titleRow = ws.addRow(['TDL GROUP OF COMPANIES']);
   titleRow.font = { name: 'Arial', size: 16, bold: true, color: { argb: 'FF0B1B36' } };
 
   const subRow = ws.addRow([title || 'EMPLOYEE ATTENDANCE REPORT']);

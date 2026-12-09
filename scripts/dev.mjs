@@ -1,7 +1,7 @@
 import { spawn } from 'node:child_process';
 
 console.log('=====================================================');
-console.log('  TDL GROUP - ATTENDANCE MANAGEMENT SYSTEM (MOVIE MAKERS)');
+console.log('  TDL GROUP - ATTENDANCE MANAGEMENT SYSTEM');
 console.log('  Launching Backend (Port 5000) & Frontend (Port 5173)');
 console.log('=====================================================\n');
 

@@ -53,7 +53,7 @@ export function Login() {
           TDL GROUP OF COMPANIES
         </h2>
         <p className="mt-1 text-center text-sm font-semibold text-slate-500 uppercase tracking-widest">
-          Movie Makers • Employee Attendance Portal
+          Employee Attendance Portal
         </p>
       </div>
 
@@ -156,7 +156,7 @@ export function Login() {
             </div>
             <h3 className="text-lg font-bold text-slate-900 mb-2">Password Reset Assistance</h3>
             <p className="text-sm text-slate-600 leading-relaxed mb-6">
-              Employee passwords are strictly managed by company administrators. Please contact your Movie Makers system administrator to reset your credentials.
+              Employee passwords are strictly managed by company administrators. Please contact your system administrator to reset your credentials.
             </p>
             <button
               onClick={() => setForgotModal(false)}
