@@ -10,6 +10,8 @@ export function CameraModal({ isOpen, onClose, onConfirm, type = 'check-in', loa
     error,
     capturedImage,
     capturedBlob,
+    devices,
+    selectedDeviceId,
     startStream,
     stopStream,
     capturePhoto,
@@ -75,7 +77,7 @@ export function CameraModal({ isOpen, onClose, onConfirm, type = 'check-in', loa
               <p className="text-sm text-rose-700 leading-relaxed mb-4">{error}</p>
               <button
                 type="button"
-                onClick={startStream}
+                onClick={() => startStream(selectedDeviceId || undefined)}
                 className="inline-flex items-center gap-2 px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-sm font-semibold shadow-xs"
               >
                 <RefreshCw className="w-4 h-4" />
@@ -83,7 +85,24 @@ export function CameraModal({ isOpen, onClose, onConfirm, type = 'check-in', loa
               </button>
             </div>
           ) : (
-            <div className="relative w-full aspect-4/3 bg-slate-950 rounded-xl overflow-hidden flex items-center justify-center border-2 border-slate-800 shadow-inner">
+            <>
+              {!capturedImage && devices.length > 1 && (
+                <div className="w-full mb-3 flex items-center justify-between gap-2">
+                  <label className="text-xs font-semibold text-slate-600 shrink-0">Camera:</label>
+                  <select
+                    value={selectedDeviceId}
+                    onChange={(e) => startStream(e.target.value)}
+                    className="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium text-slate-700"
+                  >
+                    {devices.map((d, idx) => (
+                      <option key={d.deviceId || idx} value={d.deviceId}>
+                        {d.label || `Camera ${idx + 1}`}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+              <div className="relative w-full aspect-4/3 bg-slate-950 rounded-xl overflow-hidden flex items-center justify-center border-2 border-slate-800 shadow-inner">
               {capturedImage ? (
                 // Display captured photo preview
                 <img
@@ -116,6 +135,7 @@ export function CameraModal({ isOpen, onClose, onConfirm, type = 'check-in', loa
                 </>
               )}
             </div>
+            </>
           )}
 
           <p className="text-xs text-slate-500 text-center mt-3">
