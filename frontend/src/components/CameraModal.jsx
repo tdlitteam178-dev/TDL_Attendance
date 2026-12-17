@@ -121,7 +121,7 @@ export function CameraModal({ isOpen, onClose, onConfirm, type = 'check-in', loa
           <p className="text-xs text-slate-500 text-center mt-3">
             {capturedImage
               ? 'Please review your photo and confirm to record your official attendance timestamp.'
-              : 'Attendance requires a live photo capture from the attached USB camera. File uploads are disabled.'}
+              : 'Attendance requires a live photo capture from your built-in or connected camera. File uploads are disabled.'}
           </p>
         </div>
 

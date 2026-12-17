@@ -34,14 +34,27 @@ export function useWebcam() {
     }
 
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: {
-          width: { ideal: 640 },
-          height: { ideal: 480 },
-          facingMode: 'user',
-        },
-        audio: false,
-      });
+      let stream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            width: { ideal: 640 },
+            height: { ideal: 480 },
+            facingMode: 'user',
+          },
+          audio: false,
+        });
+      } catch (constraintErr) {
+        if (constraintErr.name === 'OverconstrainedError' || constraintErr.name === 'NotFoundError') {
+          // Fallback for built-in laptop webcams that don't expose facingMode/resolution constraints
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: true,
+            audio: false,
+          });
+        } else {
+          throw constraintErr;
+        }
+      }
 
       streamRef.current = stream;
       if (videoRef.current) {
@@ -55,11 +68,13 @@ export function useWebcam() {
       console.error('Camera error:', err);
       let errMsg = 'Failed to activate webcam. Please check your camera connection.';
       if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
-        errMsg = 'Camera permission denied. Please allow camera permissions in your browser bar.';
+        errMsg = 'Camera permission denied. Please allow camera permissions in your browser address bar.';
       } else if (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError') {
-        errMsg = 'No webcam device detected. Please attach a USB webcam.';
+        errMsg = 'No camera detected. On a laptop, check your keyboard camera toggle/privacy shutter and Windows Settings → Privacy & security → Camera (allow desktop apps), or attach a USB webcam.';
       } else if (err.name === 'NotReadableError' || err.name === 'TrackStartError') {
-        errMsg = 'Webcam is currently in use by another application.';
+        errMsg = 'Webcam is currently in use by another application (e.g., Zoom, Teams, or Camera app).';
+      } else if (err.name === 'OverconstrainedError') {
+        errMsg = 'Your camera does not support the requested video settings.';
       }
       setError(errMsg);
       setLoading(false);
